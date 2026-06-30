@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RuleBot - A deterministic rule-based AI chatbot built with Python Flask" />
+    <title>RuleBot - Rule-Based AI Chatbot</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <!-- Ambient background orbs -->
+        <div class="bg-orb bg-orb--1"></div>
+        <div class="bg-orb bg-orb--2"></div>
+        <div class="bg-orb bg-orb--3"></div>
+
+        <!-- Chat Window -->
+        <div class="chat-window">
+            <!-- Header -->
+            <header class="chat-header">
+                <div class="chat-header__avatar">
+                    <span class="avatar-icon">R</span>
+                    <span class="status-dot"></span>
+                </div>
+                <div class="chat-header__info">
+                    <h1>RuleBot</h1>
+                    <p>Rule-Based AI &middot; Always Online</p>
+                </div>
+                <div class="chat-header__badge">
+                    <span>White Box AI</span>
+                </div>
+            </header>
+
+            <!-- Messages Area -->
+            <main class="chat-messages" id="chatMessages">
+                <!-- Welcome message injected by JS -->
+            </main>
+
+            <!-- Typing Indicator (hidden by default) -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-indicator__avatar">R</div>
+                <div class="typing-indicator__dots">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <footer class="chat-input-area">
+                <form id="chatForm" autocomplete="off">
+                    <div class="input-wrapper">
+                        <input
+                            type="text"
+                            id="userInput"
+                            placeholder="Type a message..."
+                            maxlength="200"
+                            autofocus
+                        />
+                        <button type="submit" id="sendBtn" aria-label="Send message">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="quick-replies" id="quickReplies">
+                        <button type="button" class="quick-btn" data-msg="Hello">Hello</button>
+                        <button type="button" class="quick-btn" data-msg="Help">Help</button>
+                        <button type="button" class="quick-btn" data-msg="What can you do">What can you do</button>
+                        <button type="button" class="quick-btn" data-msg="Who are you">Who are you</button>
+                    </div>
+                </form>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
